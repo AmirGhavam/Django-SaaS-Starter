@@ -1,0 +1,135 @@
+<!-- <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hello World — First SaaS</title>
+    <style>
+        :root{
+            --bg:#f7f9fc; --card:#fff; --text:#0f1724; --muted:#566272;
+            --accent:#0066ff;
+        }
+        .dark{
+            --bg:#0b1220; --card:#071024; --text:#e6eef8; --muted:#9fb0d0; --accent:#58a6ff;
+        }
+        html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+        body{background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:32px}
+        .card{background:var(--card);box-shadow:0 6px 20px rgba(2,6,23,0.08);border-radius:12px;padding:28px;max-width:720px;width:100%}
+        h1{margin:0 0 8px;font-size:28px}
+        p.sub{margin:0 0 18px;color:var(--muted)}
+        .row{display:flex;gap:8px;flex-wrap:wrap}
+        input[type="text"]{flex:1;padding:10px 12px;border:1px solid #d6dde6;border-radius:8px;min-width:160px}
+        button{background:var(--accent);color:#fff;padding:10px 12px;border:0;border-radius:8px;cursor:pointer}
+        button.secondary{background:transparent;color:var(--muted);border:1px solid rgba(0,0,0,0.06)}
+        #message{margin-top:14px;color:var(--muted)}
+        footer{margin-top:18px;font-size:13px;color:var(--muted)}
+        @media (max-width:420px){h1{font-size:22px}}
+    </style>
+</head>
+<body>
+    <main class="card" role="main">
+        <h1>Hello, <span id="displayName">World</span>!</h1>
+        <p class="sub">A minimal Hello World page with a few interactive controls.</p>
+
+        <div class="row" aria-label="controls">
+            <input id="nameInput" type="text" placeholder="Enter your name (press Enter to greet)" />
+            <button id="greetBtn">Greet</button>
+            <button id="timeBtn" class="secondary">Show Time</button>
+            <button id="darkToggle" class="secondary">Toggle Dark</button>
+        </div>
+
+        <p id="message" aria-live="polite"></p>
+
+        <footer>
+            Tip: You can press Enter in the input to trigger the greeting.
+        </footer>
+    </main>
+
+    <script>
+        // Basic interactive behaviors
+        const nameInput = document.getElementById('nameInput');
+        const displayName = document.getElementById('displayName');
+        const greetBtn = document.getElementById('greetBtn');
+        const timeBtn = document.getElementById('timeBtn');
+        const darkToggle = document.getElementById('darkToggle');
+        const message = document.getElementById('message');
+
+        function showMessage(text, ms = 3500) {
+            message.textContent = text;
+            if (ms) {
+                clearTimeout(showMessage._t);
+                showMessage._t = setTimeout(()=> message.textContent = '', ms);
+            }
+        }
+
+        function greet() {
+            const val = nameInput.value.trim();
+            const name = val || 'World';
+            displayName.textContent = name;
+            showMessage(`Hello, ${name}! 👋`);
+            nameInput.value = '';
+            nameInput.focus();
+        }
+
+        greetBtn.addEventListener('click', greet);
+        nameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') greet();
+        });
+
+        timeBtn.addEventListener('click', () => {
+            const now = new Date();
+            showMessage('Current time: ' + now.toLocaleString());
+        });
+
+        darkToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            darkToggle.textContent = isDark ? 'Light Mode' : 'Toggle Dark';
+            showMessage(isDark ? 'Dark mode enabled' : 'Light mode enabled', 2000);
+        });
+
+        // Accessible focus on load
+        window.addEventListener('load', () => {
+            nameInput.focus();
+        });
+    </script>
+</body>
+</html> -->
+
+
+
+{% extends "base.html" %}
+
+{% block head_title %} Homepage - {{block.super}} {%endblock head_title%}
+
+
+
+
+{% block content %}
+    <p>Welcome to the Home Page!</p>
+
+
+    <p>Page Visits: {{ page_visit_count }}</p>
+    <p>Total Visits: {{ total_visit_count }}</p>
+    <p>Percentage: {{ percent }}</p>
+
+
+{% endblock content%}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
